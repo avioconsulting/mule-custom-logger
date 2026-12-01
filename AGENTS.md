@@ -4,7 +4,7 @@ AVIO Logger is a Mule SDK extension whose XML configuration and structured log o
 
 ## Commands
 
-- Use `./mvnw` from the root; this is one Maven `mule-extension`, not a reactor. The wrapper pins Maven 3.6.3.
+- Use `./mvnw` from the root; this is one Maven `mule-extension`, not a reactor. The wrapper pins Maven 3.9.16, which `avio-mule-modules-parent` requires (its enforcer rule rejects anything below 3.9.8).
 - Run on JDK 8 to match the shared CI build. Check the active JDK and Maven with `./mvnw --version`.
 - Resolve dependencies and install the plugin in the local Maven repository: `./mvnw -B -q install`.
 - Before finishing, mirror the build steps delegated by [build.yml](.github/workflows/build.yml): `./mvnw --no-transfer-progress compile`, then `./mvnw --no-transfer-progress --batch-mode verify`.

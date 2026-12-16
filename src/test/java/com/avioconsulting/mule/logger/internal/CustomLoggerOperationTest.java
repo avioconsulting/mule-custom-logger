@@ -86,7 +86,7 @@ public class CustomLoggerOperationTest {
         .containsSubsequence("env=test")
         .containsSubsequence("appName=test-application")
         .containsSubsequence("appVersion=1.0-test");
-    verifyZeroInteractions(extensionsClient);
+    verifyNoInteractions(extensionsClient);
   }
 
   @Test

@@ -4,7 +4,7 @@ AVIO Logger is a Mule SDK extension whose XML configuration and structured log o
 
 ## Commands
 
-- Use `./mvnw` from the root; this is one Maven `mule-extension`, not a reactor. The wrapper pins Maven 3.6.3.
+- Use `./mvnw` from the root; this is one Maven `mule-extension`, not a reactor. The wrapper pins Maven 3.9.9.
 - Run on JDK 8 to match the shared CI build. Check the active JDK and Maven with `./mvnw --version`.
 - Resolve dependencies and install the plugin in the local Maven repository: `./mvnw -B -q install`.
 - Before finishing, mirror the build steps delegated by [build.yml](.github/workflows/build.yml): `./mvnw --no-transfer-progress compile`, then `./mvnw --no-transfer-progress --batch-mode verify`.
@@ -25,7 +25,7 @@ AVIO Logger is a Mule SDK extension whose XML configuration and structured log o
 - The plugin descriptor exports only `com.avioconsulting.mule.logger.api.processor`. Java classes under `internal` are not exported, but their SDK annotations and operation signatures still define the downstream `avio-logger` XML contract.
 - Ask first before breaking binary compatibility in exported Java types or changing XML element/attribute names, required parameters, defaults, or expression support. Existing apps may depend on parameter names even when Java types do not change.
 - Treat emitted field names, nesting, and Log4j message type as compatibility surfaces too. Ask first before breaking either the current or V1-compatible format; downstream layouts and parsers can depend on both.
-- Keep Java 8 source and API compatibility. The extension declares Java 8, 11, and 17 support; the packaged minimum Mule version is 4.3.0. These are separate declarations, not a guarantee that every Mule/JDK pairing works.
+- Keep Java 8 source and API compatibility. The extension declares Java 8, 11, and 17 support. Starting with logger 3.2.0, the packaged minimum Mule version is 4.6.5, inherited from `avio-mule-modules-parent` 1.6.5. These are separate declarations, not a guarantee that every Mule/JDK pairing works.
 - Keep `log4j-core` runtime-provided as in `pom.xml`; the separate Log4j test JAR is not a shipping dependency.
 
 ## Behavior to preserve

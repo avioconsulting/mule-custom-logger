@@ -49,6 +49,10 @@
     <url>${repository.url}</url>
   </scm>
 
+  <properties>
+    <log4j.version>2.20.0</log4j.version>
+  </properties>
+
   <dependencies>
     <dependency>
       <groupId>org.mule.modules</groupId>
@@ -62,8 +66,21 @@
     </dependency>
     <dependency>
       <groupId>org.apache.logging.log4j</groupId>
+      <artifactId>log4j-api</artifactId>
+      <version>${log4j.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.logging.log4j</groupId>
       <artifactId>log4j-core</artifactId>
-      <version>2.17.1</version>
+      <version>${log4j.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <!-- Preserve Mule 4.6.5's javax.inject classes in the isolated test container. -->
+      <groupId>jakarta.inject</groupId>
+      <artifactId>jakarta.inject-api</artifactId>
+      <version>1.0.5</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
@@ -80,10 +97,16 @@
     </dependency>
     <dependency>
       <groupId>org.apache.logging.log4j</groupId>
-      <artifactId>log4j-core</artifactId>
-      <version>2.17.1</version>
-      <type>test-jar</type>
+      <artifactId>log4j-core-test</artifactId>
+      <version>${log4j.version}</version>
       <scope>test</scope>
+      <exclusions>
+        <!-- Only ListAppender is needed; keep Log4j's test toolchain off the Mule test classpath. -->
+        <exclusion>
+          <groupId>*</groupId>
+          <artifactId>*</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
     <dependency>
       <groupId>org.awaitility</groupId>
